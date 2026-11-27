@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel da loja | Rosa Semijoias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <noscript><p class="sem-js">O painel precisa de JavaScript para funcionar.</p></noscript>
+
+  <!-- Entrada: criar conta ou entrar -->
+  <main class="entrada" id="telaEntrada" hidden>
+    <div class="entrada-card">
+      <a href="index.html" class="marca" aria-label="Voltar para o site">
+        <svg class="marca-rosa" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#b8142e"/>
+          <path d="M20 9c5 0 9 3.6 9 8.2 0 5.2-4.3 9.3-9.5 9.3-4.4 0-7.8-3.3-7.8-7.3 0-3.8 3.1-6.6 6.8-6.6 3.2 0 5.700 2.300 5.700 5.100 0 2.600-2.100 4.500-4.500 4.500-2 0-3.500-1.500-3.500-3.300" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="marca-nome">Rosa<small>semijoias</small></span>
+      </a>
+
+      <!-- Primeiro acesso -->
+      <form id="formCriar" novalidate hidden>
+        <h1>Criar acesso do administrador</h1>
+        <p class="entrada-txt">Este é o primeiro acesso neste navegador. Crie o e-mail e a senha que você vai usar para entrar no painel.</p>
+        <div class="campo">
+          <label for="cEmail">E-mail</label>
+          <input id="cEmail" type="email" autocomplete="username" required />
+        </div>
+        <div class="campo">
+          <label for="cSenha">Senha</label>
+          <input id="cSenha" type="password" autocomplete="new-password" minlength="8" required />
+          <small class="dica">Mínimo de 8 caracteres, com letras e números.</small>
+        </div>
+        <div class="campo">
+          <label for="cSenha2">Repita a senha</label>
+          <input id="cSenha2" type="password" autocomplete="new-password" required />
+        </div>
+        <p class="erro" id="erroCriar" role="alert" hidden></p>
+        <button type="submit" class="btn btn-vermelho btn-bloco">Criar acesso e entrar</button>
+      </form>
+
+      <!-- Login -->
+      <form id="formEntrar" novalidate hidden>
+        <h1>Entrar no painel</h1>
+        <p class="entrada-txt">Use o e-mail e a senha do administrador.</p>
+        <div class="campo">
+          <label for="lEmail">E-mail</label>
+          <input id="lEmail" type="email" autocomplete="username" required />
+        </div>
+        <div class="campo">
+          <label for="lSenha">Senha</label>
+          <div class="senha-linha">
+            <input id="lSenha" type="password" autocomplete="current-password" required />
+            <button type="button" class="btn btn-contorno btn-peq" id="verSenha" aria-pressed="false">Mostrar</button>
+          </div>
+        </div>
+        <p class="erro" id="erroEntrar" role="alert" hidden></p>
+        <button type="submit" class="btn btn-vermelho btn-bloco" id="btnEntrar">Entrar</button>
+        <p class="entrada-rodape"><button type="button" class="link" id="esqueci">Esqueci a senha</button> <a href="index.html">Voltar para o site</a></p>
+      </form>
+
+      <p class="entrada-aviso" id="avisoCrypto" hidden>Este navegador não liberou a criptografia necessária. Abra o painel por um endereço seguro (https://) ou por localhost.</p>
+    </div>
+  </main>
+
+  <!-- Painel -->
+  <div id="telaPainel" hidden>
+    <header class="adm-topo">
+      <div class="adm-topo-in">
+        <a href="index.html" class="marca" aria-label="Ver o site">
+          <svg class="marca-rosa" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b8142e"/><path d="M20 9c5 0 9 3.6 9 8.2 0 5.2-4.3 9.3-9.5 9.3-4.4 0-7.8-3.3-7.8-7.3 0-3.8 3.1-6.6 6.8-6.6 3.2 0 5.7 2.3 5.7 5.1 0 2.6-2.1 4.5-4.5 4.5-2 0-3.500-1.500-3.500-3.300" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="marca-nome">Rosa<small>painel da loja</small></span>
+        </a>
+        <div class="adm-topo-acoes">
+          <a class="btn btn-prata btn-peq" href="index.html" target="_blank" rel="noopener">Ver o site com o rascunho</a>
+          <button type="button" class="btn btn-contorno btn-peq" id="btnSenha">Alterar senha</button>
+          <button type="button" class="btn btn-contorno btn-peq" id="btnSair">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="adm-miolo">
+      <section class="cartoes" aria-label="Resumo do estoque">
+        <div class="cartao"><span>Peças cadastradas</span><strong id="stTotal">0</strong></div>
+        <div class="cartao"><span>Visíveis no site</span><strong id="stVisiveis">0</strong></div>
+        <div class="cartao"><span>Esgotadas</span><strong id="stEsgotadas">0</strong></div>
+        <div class="cartao"><span>Unidades em estoque</span><strong id="stUnidades">0</strong></div>
+        <div class="cartao"><span>Valor do estoque</span><strong id="stValor">R$ 0,00</strong></div>
+      </section>
+
+      <section class="publicar">
+        <div>
+          <h2>Como as mudanças chegam aos clientes</h2>
+          <p>O que você muda aqui fica salvo como <strong>rascunho neste navegador</strong>. Para os clientes verem, toque em “Baixar catalogo.json” e envie esse arquivo para a mesma pasta do site, ao lado do <code>index.html</code>. Se já existir um, substitua.</p>
+          <p class="publicar-status" id="statusRascunho" aria-live="polite"></p>
+        </div>
+        <div class="publicar-botoes">
+          <button type="button" class="btn btn-vermelho" id="btnBaixar">Baixar catalogo.json</button>
+          <label class="btn btn-prata" for="arqImportar">Importar catalogo.json</label>
+          <input type="file" id="arqImportar" accept="application/json,.json" hidden />
+          <button type="button" class="btn btn-contorno btn-perigo" id="btnDescartar">Descartar rascunho</button>
+        </div>
+      </section>
+
+      <section class="barra-ferr">
+        <label class="campo-busca"><span class="so-leitor">Buscar</span>
+          <input type="search" id="aBusca" placeholder="Buscar peça pelo nome" autocomplete="off" />
+        </label>
+        <label><span class="so-leitor">Tipo</span>
+          <select id="aCat"></select>
+        </label>
+        <label><span class="so-leitor">Situação</span>
+          <select id="aSit">
+            <option value="todas">Todas as situações</option>
+            <option value="esgotadas">Esgotadas</option>
+            <option value="poucas">Estoque baixo (até 5)</option>
+            <option value="ocultas">Ocultas no site</option>
+            <option value="alteradas">Alteradas no rascunho</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-prata" id="btnReajuste">Reajustar preços</button>
+        <button type="button" class="btn btn-vermelho" id="btnNovo">Nova peça</button>
+      </section>
+
+      <p class="resultado" id="aResultado" aria-live="polite"></p>
+
+      <div class="tabela-caixa">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Peça</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Preço (R$)</th>
+              <th scope="col">Estoque</th>
+              <th scope="col">No site</th>
+              <th scope="col"><span class="so-leitor">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Editar peça -->
+  <dialog class="dlg dlg-larga" id="dlgPeca" aria-labelledby="tPeca">
+    <form class="dlg-corpo" id="formPeca" novalidate>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="tPeca">Editar peça</h2>
+      <div class="campo">
+        <label for="pNome">Nome</label>
+        <input id="pNome" type="text" maxlength="90" required />
+      </div>
+      <div class="tres">
+        <div class="campo">
+          <label for="pCat">Tipo</label>
+          <select id="pCat"></select>
+        </div>
+        <div class="campo">
+          <label for="pPreco">Preço (R$)</label>
+          <input id="pPreco" type="number" min="0" step="0.01" inputmode="decimal" required />
+        </div>
+        <div class="campo">
+          <label for="pEstoque">Estoque</label>
+          <input id="pEstoque" type="number" min="0" step="1" inputmode="numeric" placeholder="Sem controle" />
+          <small class="dica">Deixe vazio para não controlar. Zero marca como esgotada.</small>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="pDesc">Descrição</label>
+        <textarea id="pDesc" rows="4" maxlength="600"></textarea>
+      </div>
+      <label class="aceite"><input type="checkbox" id="pAtivo" /> <span>Mostrar esta peça no site</span></label>
+
+      <fieldset class="fotos-edit">
+        <legend>Fotos da peça</legend>
+        <p class="dica">A primeira foto aparece na lista de peças. Use as setas para mudar a ordem.</p>
+        <div id="listaFotos"></div>
+        <div class="foto-add">
+          <input id="pFotoNova" type="text" placeholder="assets/IMG_20261121_000000.jpg" aria-label="Caminho da foto" />
+          <button type="button" class="btn btn-prata btn-peq" id="btnAddFoto">Adicionar foto</button>
+        </div>
+        <small class="dica">Coloque a foto na pasta <code>assets</code> do site e escreva aqui o caminho, como no exemplo.</small>
+      </fieldset>
+
+      <p class="erro" id="erroPeca" role="alert" hidden></p>
+      <div class="dlg-acoes">
+        <button type="submit" class="btn btn-vermelho">Salvar alterações</button>
+        <button type="button" class="btn btn-contorno" data-fechar>Cancelar</button>
+        <button type="button" class="btn btn-contorno btn-perigo" id="btnExcluir" hidden>Excluir peça</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reajuste -->
+  <dialog class="dlg" id="dlgReajuste" aria-labelledby="tReajuste">
+    <form class="dlg-corpo" id="formReajuste" novalidate>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="tReajuste">Reajustar preços</h2>
+      <p>Aplica uma porcentagem aos preços das peças que aparecem na lista agora, respeitando a busca e os filtros. Use número negativo para baixar o preço.</p>
+      <div class="campo">
+        <label for="rPct">Porcentagem</label>
+        <input id="rPct" type="number" step="0.1" placeholder="Ex.: 10 ou -5" required />
+      </div>
+      <p class="dica" id="rPrevia"></p>
+      <div class="dlg-acoes">
+        <button type="submit" class="btn btn-vermelho">Aplicar reajuste</button>
+        <button type="button" class="btn btn-contorno" data-fechar>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Alterar senha -->
+  <dialog class="dlg" id="dlgSenha" aria-labelledby="tSenha">
+    <form class="dlg-corpo" id="formSenha" novalidate>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="tSenha">Alterar senha</h2>
+      <div class="campo"><label for="sAtual">Senha atual</label><input id="sAtual" type="password" autocomplete="current-password" required /></div>
+      <div class="campo"><label for="sNova">Nova senha</label><input id="sNova" type="password" autocomplete="new-password" required /></div>
+      <div class="campo"><label for="sNova2">Repita a nova senha</label><input id="sNova2" type="password" autocomplete="new-password" required /></div>
+      <p class="erro" id="erroSenha" role="alert" hidden></p>
+      <div class="dlg-acoes">
+        <button type="submit" class="btn btn-vermelho">Salvar nova senha</button>
+        <button type="button" class="btn btn-contorno" data-fechar>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

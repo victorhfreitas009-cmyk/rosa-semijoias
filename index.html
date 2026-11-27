@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rosa Semijoias | Anéis, pulseiras, brincos e colares</title>
+  <meta name="description" content="Semijoias da Rosa: anéis, pulseiras, brincos, colares e linha infantil. Escolha a peça, veja as fotos e pague por Pix." />
+  <meta name="theme-color" content="#b8142e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="qr.js" defer></script>
+</head>
+<body>
+  <noscript><p class="sem-js">Este site precisa de JavaScript para mostrar as peças e montar o pedido. Ative o JavaScript no navegador e recarregue a página.</p></noscript>
+
+  <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+
+  <a class="pular" href="#pecas">Ir para as peças</a>
+
+  <header class="topo" id="topo">
+    <div class="miolo topo-in">
+      <a href="#topo" class="marca" aria-label="Rosa Semijoias, início">
+        <svg class="marca-rosa" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#b8142e"/>
+          <path d="M20 9c5 0 9 3.6 9 8.2 0 5.2-4.300 9.300-9.500 9.300-4.400 0-7.800-3.300-7.800-7.300 0-3.800 3.100-6.600 6.800-6.600 3.200 0 5.700 2.300 5.700 5.100 0 2.600-2.100 4.500-4.500 4.500-2 0-3.500-1.500-3.500-3.300" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/>
+          <path d="M20 27v8M20 31c-3-1-5-.5-6.500 1M20 32c3-1 5-.5 6.500 1" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>
+        </svg>
+        <span class="marca-nome">Rosa<small>semijoias</small></span>
+      </a>
+
+      <nav class="menu" aria-label="Principal">
+        <a href="#pecas">Peças</a>
+        <a href="#como">Como comprar</a>
+        <a href="#privacidade">Privacidade</a>
+      </nav>
+
+      <button type="button" class="btn btn-vermelho btn-sacola" id="abrirSacola" aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Sacola</span>
+        <b class="contador" id="contador">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Abertura -->
+    <section class="hero" id="inicio">
+      <div class="miolo hero-grid">
+        <div class="hero-texto">
+          <h1>Escolha a peça, veja como fica no corpo e pague por Pix.</h1>
+          <p class="hero-lead">A Rosa Semijoias vende anéis, pulseiras, brincos e colares. Cada peça tem uma aba com as fotos dela: no expositor e usada por quem modelou.</p>
+          <div class="hero-acoes">
+            <a href="#pecas" class="btn btn-vermelho">Ver as peças</a>
+            <a href="#como" class="btn btn-prata">Como funciona a compra</a>
+          </div>
+          <dl class="hero-numeros">
+            <div><dt id="numPecas">49</dt><dd>peças à venda</dd></div>
+            <div><dt id="numFotos">164</dt><dd>fotos nas abas</dd></div>
+            <div><dt>Pix</dt><dd>QR Code na hora</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="moldura" id="moldura">
+            <img src="assets/IMG_20261121_232109.jpg" alt="Cartaz de lançamento da Rosa Semijoias, com anel, pulseiras e brincos em destaque" width="705" height="716" />
+            <span class="brilho" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="valores" aria-label="O que a loja promete">
+      <div class="miolo valores-grid">
+        <article>
+          <h2>Peças selecionadas</h2>
+          <p>Escolhemos cada modelo com cuidado antes de colocar no site.</p>
+        </article>
+        <article>
+          <h2>Acabamento caprichado</h2>
+          <p>Zircônias, pérolas e madrepérola bem assentadas, sem rebarba.</p>
+        </article>
+        <article>
+          <h2>Duram mais com cuidado</h2>
+          <p>Cada aba traz como guardar e limpar a peça para ela durar.</p>
+        </article>
+        <article>
+          <h2>Modelos de agora</h2>
+          <p>Do clássico ao divertido, e uma linha infantil.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vitrine com abas -->
+    <section class="loja" id="pecas">
+      <div class="miolo">
+        <div class="loja-topo">
+          <div>
+            <h2>As peças</h2>
+            <p class="loja-sub">Toque em uma peça para abrir a aba dela. As fotos mostradas são só daquela peça.</p>
+          </div>
+          <div class="controles">
+            <label class="campo-busca">
+              <span class="so-leitor">Buscar peça</span>
+              <input type="search" id="busca" placeholder="Buscar: pérola, coração, olho grego..." autocomplete="off" />
+            </label>
+            <label class="campo-ordem">
+              <span class="so-leitor">Ordenar</span>
+              <select id="ordem">
+                <option value="destaque">Ordem da vitrine</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="nome">Nome (A a Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+        <p class="resultado" id="resultado" aria-live="polite"></p>
+
+        <div class="vitrine">
+          <div class="abas" id="abas" role="tablist" aria-orientation="vertical" aria-label="Peças à venda"></div>
+          <div class="painel" id="painel" role="tabpanel" tabindex="-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como comprar -->
+    <section class="como" id="como">
+      <div class="miolo como-grid">
+        <div>
+          <h2>Como comprar</h2>
+          <p class="como-lead">São três passos. O Pix aparece sozinho quando você termina o pedido.</p>
+        </div>
+        <ol class="passos">
+          <li>
+            <h3>Coloque na sacola</h3>
+            <p>Abra a aba da peça, escolha a quantidade e toque em “Colocar na sacola”.</p>
+          </li>
+          <li>
+            <h3>Preencha a entrega</h3>
+            <p>Informe nome, contato e endereço. Ao digitar o CEP, a rua e a cidade são preenchidas.</p>
+          </li>
+          <li>
+            <h3>Pague por Pix</h3>
+            <p>O QR Code e o código Copia e Cola são gerados com o valor total do pedido. É só pagar no app do seu banco.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacidade -->
+    <section class="priv" id="privacidade">
+      <div class="miolo priv-grid">
+        <div>
+          <h2>Seus dados, do jeito que você decidir</h2>
+          <p>Usamos o armazenamento do navegador para guardar a sua sacola. Lembrar seus dados de entrega só acontece se você permitir, e você muda de ideia quando quiser. Seguimos a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+        </div>
+        <div class="priv-botoes">
+          <button type="button" class="btn btn-prata" data-abrir="dlgCookies">Gerenciar cookies</button>
+          <button type="button" class="btn btn-prata" data-abrir="dlgPolitica">Ler a política de privacidade</button>
+          <button type="button" class="btn btn-contorno" id="btnBaixar">Baixar meus dados</button>
+          <button type="button" class="btn btn-contorno btn-perigo" id="btnApagar">Revogar e apagar meus dados</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="miolo rodape-grid">
+      <div>
+        <p class="rodape-marca">Rosa<small>semijoias</small></p>
+        <p class="rodape-txt">Anéis, pulseiras, brincos e colares para usar todo dia.</p>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p><a href="mailto:rosasemijoiasc6@gmail.com">rosasemijoiasc6@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Privacidade</h3>
+        <ul>
+          <li><button type="button" class="link" data-abrir="dlgPolitica">Política de privacidade</button></li>
+          <li><button type="button" class="link" data-abrir="dlgCookies">Preferências de cookies</button></li>
+          <li><a href="admin.html">Acesso da loja</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="miolo"><span>© <span id="ano">2026</span> Rosa Semijoias. Todos os direitos reservados.</span></div>
+    </div>
+  </footer>
+
+  <button type="button" class="subir" id="subir" aria-label="Voltar ao topo" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Sacola e checkout -->
+  <div class="fundo" id="fundoSacola" hidden></div>
+  <aside class="gaveta" id="gaveta" aria-label="Sacola e pedido" aria-hidden="true" tabindex="-1">
+    <div class="gaveta-topo">
+      <h2 id="gavetaTitulo">Sua sacola</h2>
+      <button type="button" class="fechar" id="fecharSacola" aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <ol class="etapas" id="etapas" aria-label="Etapas do pedido">
+      <li data-etapa="cart">Sacola</li>
+      <li data-etapa="entrega">Entrega</li>
+      <li data-etapa="pix">Pix</li>
+    </ol>
+
+    <div class="gaveta-corpo" id="gavetaCorpo">
+      <!-- Etapa 1 -->
+      <section id="vSacola">
+        <div id="itensSacola"></div>
+        <div class="resumo" id="resumoSacola"></div>
+        <button type="button" class="btn btn-vermelho btn-bloco" id="irEntrega">Continuar para a entrega</button>
+      </section>
+
+      <!-- Etapa 2 -->
+      <section id="vEntrega" hidden>
+        <form id="formEntrega" novalidate>
+          <fieldset>
+            <legend>Quem recebe</legend>
+            <div class="campo">
+              <label for="fNome">Nome completo</label>
+              <input id="fNome" name="nome" type="text" autocomplete="name" required />
+            </div>
+            <div class="duas">
+              <div class="campo">
+                <label for="fEmail">E-mail</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="campo">
+                <label for="fTel">WhatsApp ou telefone</label>
+                <input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Endereço de entrega</legend>
+            <div class="duas duas-cep">
+              <div class="campo">
+                <label for="fCep">CEP</label>
+                <input id="fCep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required />
+                <small class="dica" id="dicaCep">Preenche rua, bairro e cidade sozinho.</small>
+              </div>
+              <div class="campo">
+                <label for="fRua">Rua ou avenida</label>
+                <input id="fRua" name="rua" type="text" autocomplete="address-line1" required />
+              </div>
+            </div>
+            <div class="duas">
+              <div class="campo">
+                <label for="fNum">Número</label>
+                <input id="fNum" name="num" type="text" required />
+              </div>
+              <div class="campo">
+                <label for="fComp">Complemento</label>
+                <input id="fComp" name="comp" type="text" placeholder="Apto, bloco, casa" />
+              </div>
+            </div>
+            <div class="campo">
+              <label for="fBairro">Bairro</label>
+              <input id="fBairro" name="bairro" type="text" required />
+            </div>
+            <div class="duas duas-uf">
+              <div class="campo">
+                <label for="fCidade">Cidade</label>
+                <input id="fCidade" name="cidade" type="text" autocomplete="address-level2" required />
+              </div>
+              <div class="campo">
+                <label for="fUf">UF</label>
+                <input id="fUf" name="uf" type="text" maxlength="2" autocomplete="address-level1" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <label class="aceite">
+            <input type="checkbox" id="fAceite" required />
+            <span>Li a <button type="button" class="link" data-abrir="dlgPolitica">política de privacidade</button> e concordo que a loja use estes dados para entregar o meu pedido.</span>
+          </label>
+
+          <div class="resumo resumo-mini" id="resumoEntrega"></div>
+
+          <p class="erro" id="erroEntrega" role="alert" hidden></p>
+
+          <div class="acoes-form">
+            <button type="button" class="btn btn-prata" id="voltarSacola">Voltar</button>
+            <button type="submit" class="btn btn-vermelho" id="btnFinalizar">Finalizar pedido e gerar Pix</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Etapa 3 -->
+      <section id="vPix" hidden>
+        <div class="pix-topo">
+          <p class="pix-selo">Pedido <strong id="pixCodigo">RS-0000</strong> pronto para pagar</p>
+          <p class="pix-valor" id="pixValor">R$ 0,00</p>
+        </div>
+
+        <div class="qr-caixa" id="qrCaixa" aria-label="QR Code Pix"></div>
+        <p class="qr-aviso" id="qrAviso" hidden>Não foi possível desenhar o QR Code agora. Use o código Copia e Cola abaixo.</p>
+
+        <div class="campo">
+          <label for="pixCopiaCola">Pix Copia e Cola</label>
+          <textarea id="pixCopiaCola" rows="4" readonly></textarea>
+        </div>
+
+        <div class="acoes-form acoes-pix">
+          <button type="button" class="btn btn-vermelho" id="copiarPix">Copiar código Pix</button>
+          <button type="button" class="btn btn-prata" id="copiarChave">Copiar a chave</button>
+        </div>
+
+        <p class="pix-chave">Chave Pix: <strong id="pixChaveTxt"></strong></p>
+
+        <div class="pix-resumo" id="pixResumo"></div>
+
+        <div class="pix-final">
+          <a class="btn btn-contorno" id="enviarEmail" href="#">Enviar pedido por e-mail</a>
+          <button type="button" class="btn btn-contorno" id="novoPedido">Começar um novo pedido</button>
+        </div>
+        <p class="pix-nota">Depois de pagar, envie o comprovante junto com o pedido para a loja confirmar a entrega.</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Visualizador de foto -->
+  <dialog class="dlg dlg-foto" id="dlgFoto" aria-label="Foto ampliada">
+    <button type="button" class="fechar fechar-foto" data-fechar aria-label="Fechar foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="seta seta-esq" id="fotoAnt" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img id="fotoGrande" alt="" />
+    <button type="button" class="seta seta-dir" id="fotoProx" aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="foto-legenda" id="fotoLegenda"></p>
+  </dialog>
+
+  <!-- Gerenciar cookies -->
+  <dialog class="dlg" id="dlgCookies" aria-labelledby="tCookies">
+    <div class="dlg-corpo">
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="tCookies">Preferências de cookies</h2>
+      <p>Este site não usa cookies de publicidade nem rastreia você em outros sites. Escolha abaixo o que pode ficar guardado neste aparelho.</p>
+
+      <div class="opcao">
+        <div>
+          <h3>Necessários</h3>
+          <p>Guardam a sua sacola e o registro da sua escolha sobre cookies. Sem eles o site não funciona direito.</p>
+        </div>
+        <span class="fixo">Sempre ativos</span>
+      </div>
+
+      <div class="opcao">
+        <div>
+          <h3 id="tPref">Preferências</h3>
+          <p>Lembram os dados de entrega que você digitou e a última peça que você abriu, para você não repetir tudo na próxima visita.</p>
+        </div>
+        <label class="chave">
+          <input type="checkbox" id="chkPref" aria-labelledby="tPref" />
+          <span class="chave-trilho" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <p class="dlg-nota" id="statusConsent"></p>
+
+      <div class="dlg-acoes">
+        <button type="button" class="btn btn-vermelho" id="salvarCookies">Salvar minha escolha</button>
+        <button type="button" class="btn btn-prata" id="aceitarTudo2">Aceitar tudo</button>
+        <button type="button" class="btn btn-contorno btn-perigo" id="revogarCookies">Revogar e apagar dados</button>
+      </div>
+      <p class="dlg-nota">Você pode voltar aqui quando quiser pelo link “Preferências de cookies” no rodapé. <button type="button" class="link" data-abrir="dlgPolitica">Ler a política de privacidade</button></p>
+    </div>
+  </dialog>
+
+  <!-- Política de privacidade -->
+  <dialog class="dlg dlg-larga" id="dlgPolitica" aria-labelledby="tPolitica">
+    <div class="dlg-corpo politica">
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="tPolitica">Política de privacidade</h2>
+      <p class="atualizacao">Atualizada em 26 de novembro de 2026</p>
+
+      <h3>1. Quem é o responsável</h3>
+      <p>A Rosa Semijoias é a controladora dos dados tratados neste site. Para qualquer assunto sobre privacidade, escreva para <a href="mailto:rosasemijoiasc6@gmail.com">rosasemijoiasc6@gmail.com</a>. Esse mesmo contato atende você como titular e também faz o papel de encarregado de dados.</p>
+
+      <h3>2. Quais dados usamos</h3>
+      <p>Quando você faz um pedido, usamos nome, e-mail, telefone, endereço de entrega (CEP, rua, número, complemento, bairro, cidade e UF) e as peças escolhidas. Não pedimos CPF e não coletamos dados de cartão. O pagamento por Pix acontece no aplicativo do seu banco.</p>
+      <p>No seu aparelho ficam guardados os itens da sacola, o registro da sua escolha sobre cookies e, só se você permitir, os dados de entrega que digitou.</p>
+
+      <h3>3. Para que usamos e em que base legal</h3>
+      <ul>
+        <li><strong>Montar o pedido, gerar o Pix e combinar a entrega:</strong> execução de contrato e de procedimentos preliminares a ele (art. 7º, V, da LGPD).</li>
+        <li><strong>Guardar a sacola e o registro do seu consentimento:</strong> necessário para o site funcionar e para comprovar a sua escolha (art. 7º, II e VI).</li>
+        <li><strong>Lembrar seus dados de entrega e a última peça vista:</strong> o seu consentimento (art. 7º, I). Você pode retirá-lo a qualquer momento.</li>
+      </ul>
+
+      <h3>4. Cookies e armazenamento local</h3>
+      <p>Usamos o armazenamento do navegador (localStorage) em duas categorias. Os <strong>necessários</strong> ficam sempre ativos e guardam a sacola e o seu consentimento. Os de <strong>preferências</strong> só são gravados depois que você aceita. Não usamos cookies de publicidade, de análise de comportamento nem de rastreamento entre sites. Ao abrir o site pela primeira vez você vê um aviso com as opções “Aceitar tudo”, “Só os necessários” e “Escolher”, todas com o mesmo destaque.</p>
+
+      <h3>5. Com quem os dados passam</h3>
+      <p>Este site não envia o seu pedido para um servidor. Os dados ficam no seu navegador e só chegam até a loja quando você mesmo envia o pedido por e-mail. Mesmo assim, dois serviços de terceiros entram em contato com o seu navegador e podem registrar o seu endereço IP:</p>
+      <ul>
+        <li><strong>ViaCEP:</strong> recebe o CEP que você digita para preencher o endereço.</li>
+        <li><strong>Google Fonts:</strong> entrega as fontes usadas nos textos.</li>
+      </ul>
+      <p>Não vendemos dados e não os compartilhamos para publicidade.</p>
+
+      <h3>6. Por quanto tempo guardamos</h3>
+      <p>A sacola e as preferências ficam no seu aparelho até você apagar. O pedido que você enviar por e-mail fica com a loja pelo tempo necessário para entregar, atender você depois da compra e cumprir obrigações legais.</p>
+
+      <h3>7. Seus direitos</h3>
+      <p>Pelo art. 18 da LGPD você pode pedir: confirmação de que tratamos seus dados; acesso; correção de dados incompletos ou errados; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; informação sobre com quem compartilhamos; informação sobre as consequências de não consentir; e a revogação do consentimento.</p>
+      <p>Neste site você faz parte disso sozinho: use os botões abaixo para baixar, apagar ou revogar. Para o que ficou com a loja, escreva para o e-mail acima. Se achar que não resolvemos, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+      <h3>8. Segurança</h3>
+      <p>Não guardamos dados bancários. Recomendamos que o site seja aberto por conexão segura (HTTPS). Nenhum sistema é totalmente imune a falhas. Se acontecer um incidente que traga risco a você, vamos avisar você e a ANPD.</p>
+
+      <h3>9. Crianças e adolescentes</h3>
+      <p>O site é feito para adultos. Compras de peças da linha infantil devem ser feitas por um responsável. Não coletamos dados de menores de 18 anos de forma intencional.</p>
+
+      <h3>10. Mudanças nesta política</h3>
+      <p>Se esta política mudar, a data no topo muda também. Quando a mudança exigir um novo consentimento, o aviso de cookies aparece de novo.</p>
+
+      <div class="dlg-acoes">
+        <button type="button" class="btn btn-prata" data-abrir="dlgCookies">Gerenciar cookies</button>
+        <button type="button" class="btn btn-contorno" data-acao="baixar">Baixar meus dados</button>
+        <button type="button" class="btn btn-contorno btn-perigo" data-acao="apagar">Revogar e apagar meus dados</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Aviso de cookies -->
+  <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+    <h2>Sua privacidade</h2>
+    <p>Guardamos a sua sacola no navegador. Se você deixar, também lembramos seus dados de entrega para a próxima compra. Não usamos cookies de publicidade. <button type="button" class="link" data-abrir="dlgPolitica">Política de privacidade</button></p>
+    <div class="cookie-botoes">
+      <button type="button" class="btn btn-vermelho" id="ckAceitar">Aceitar tudo</button>
+      <button type="button" class="btn btn-prata" id="ckNecessarios">Só os necessários</button>
+      <button type="button" class="btn btn-contorno" data-abrir="dlgCookies">Escolher</button>
+    </div>
+  </div>
+
+  <div class="previa" id="previa" hidden>
+    <span>Prévia do administrador: você está vendo o rascunho do painel.</span>
+    <a href="admin.html">Voltar ao painel</a>
+  </div>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
